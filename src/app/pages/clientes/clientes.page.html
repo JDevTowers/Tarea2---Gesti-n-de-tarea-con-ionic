@@ -1,0 +1,130 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-content">
+        <img [src]="usuario?.imagenTienda" alt="Logo" class="tienda-logo" *ngIf="usuario?.imagenTienda">
+        <span>Clientes</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Botón para agregar cliente -->
+  <ion-button expand="block" (click)="toggleForm()" *ngIf="!showForm">
+    <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+    Agregar Cliente
+  </ion-button>
+
+  <!-- Formulario -->
+  <ion-card *ngIf="showForm">
+    <ion-card-header>
+      <ion-card-title>{{ isEditing ? 'Editar' : 'Nuevo' }} Cliente</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-input 
+          label="Nombre" 
+          labelPlacement="floating"
+          type="text" 
+          [(ngModel)]="clienteForm.nombre"
+          placeholder="Nombre del cliente">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input 
+          label="Domicilio" 
+          labelPlacement="floating"
+          type="text" 
+          [(ngModel)]="clienteForm.domicilio"
+          placeholder="Dirección completa">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input 
+          label="Teléfono" 
+          labelPlacement="floating"
+          type="tel" 
+          [(ngModel)]="clienteForm.telefono"
+          placeholder="1234567890">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input 
+          label="Correo Electrónico" 
+          labelPlacement="floating"
+          type="email" 
+          [(ngModel)]="clienteForm.correo"
+          placeholder="correo@ejemplo.com">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input 
+          label="URL de Imagen" 
+          labelPlacement="floating"
+          type="url" 
+          [(ngModel)]="clienteForm.imagen"
+          placeholder="https://ejemplo.com/foto.jpg">
+        </ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="saveCliente()" class="ion-margin-top">
+        {{ isEditing ? 'Actualizar' : 'Guardar' }}
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" (click)="toggleForm()">
+        Cancelar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de clientes -->
+  <ion-grid *ngIf="!showForm">
+    <ion-row>
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let cliente of clientes">
+        <ion-card>
+          <img [src]="cliente.imagen" alt="{{ cliente.nombre }}" *ngIf="cliente.imagen">
+          
+          <ion-card-header>
+            <ion-card-title>{{ cliente.nombre }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p><strong>Domicilio:</strong> {{ cliente.domicilio }}</p>
+            <p><strong>Teléfono:</strong> {{ cliente.telefono }}</p>
+            <p><strong>Correo:</strong> {{ cliente.correo }}</p>
+
+            <ion-button size="small" (click)="editCliente(cliente)">
+              <ion-icon name="create-outline" slot="start"></ion-icon>
+              Editar
+            </ion-button>
+
+            <ion-button size="small" color="danger" (click)="deleteCliente(cliente.id)">
+              <ion-icon name="trash-outline" slot="start"></ion-icon>
+              Eliminar
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-card *ngIf="clientes.length === 0">
+      <ion-card-content class="text-center">
+        <p>No hay clientes registrados</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-grid>
+</ion-content>

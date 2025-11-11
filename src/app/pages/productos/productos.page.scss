@@ -1,0 +1,30 @@
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tienda-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+ion-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+ion-item {
+  margin-bottom: 15px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+ion-button {
+  margin: 5px;
+}

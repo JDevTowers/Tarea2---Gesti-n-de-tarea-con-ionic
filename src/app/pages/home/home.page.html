@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <div class="header-content">
+        <img [src]="usuario?.imagenTienda" alt="Logo" class="tienda-logo" *ngIf="usuario?.imagenTienda">
+        <span>{{ usuario?.nombreTienda }}</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="home-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Bienvenido, {{ usuario?.nombreUsuario }}</ion-card-title>
+        <ion-card-subtitle>Panel de Control</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-grid>
+          <ion-row>
+            <ion-col size="12" size-md="6">
+              <ion-card button (click)="goToProductos()" class="menu-card">
+                <ion-card-content class="card-button-content">
+                  <ion-icon name="cube-outline" class="menu-icon"></ion-icon>
+                  <h2>Productos</h2>
+                  <p>Gestiona tu inventario</p>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+
+            <ion-col size="12" size-md="6">
+              <ion-card button (click)="goToClientes()" class="menu-card">
+                <ion-card-content class="card-button-content">
+                  <ion-icon name="people-outline" class="menu-icon"></ion-icon>
+                  <h2>Clientes</h2>
+                  <p>Administra tus clientes</p>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

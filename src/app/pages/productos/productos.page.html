@@ -1,0 +1,137 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="header-content">
+        <img [src]="usuario?.imagenTienda" alt="Logo" class="tienda-logo" *ngIf="usuario?.imagenTienda">
+        <span>Productos</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Botón para agregar producto -->
+  <ion-button expand="block" (click)="toggleForm()" *ngIf="!showForm">
+    <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+    Agregar Producto
+  </ion-button>
+
+  <!-- Formulario -->
+  <ion-card *ngIf="showForm">
+    <ion-card-header>
+      <ion-card-title>{{ isEditing ? 'Editar' : 'Nuevo' }} Producto</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-label position="floating">Nombre</ion-label>
+          <ion-input 
+            type="text" 
+            [(ngModel)]="productoForm.nombre"
+            placeholder="Nombre del producto">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Descripción</ion-label>
+            <ion-input 
+              type="text"
+              [(ngModel)]="productoForm.descripcion"
+              placeholder="Descripción del producto">
+            </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Cantidad</ion-label>
+          <ion-input 
+            type="number" 
+            [(ngModel)]="productoForm.cantidad"
+            placeholder="0">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Precio de Costo</ion-label>
+          <ion-input 
+            type="number" 
+            [(ngModel)]="productoForm.precioCosto"
+            placeholder="0.00">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Precio de Venta</ion-label>
+          <ion-input 
+            type="number" 
+            [(ngModel)]="productoForm.precioVenta"
+            placeholder="0.00">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">URL de Imagen</ion-label>
+          <ion-input 
+            type="url" 
+            [(ngModel)]="productoForm.imagen"
+            placeholder="https://ejemplo.com/imagen.jpg">
+          </ion-input>
+        </ion-item>
+      </ion-list>
+
+      <ion-button expand="block" (click)="saveProducto()" class="ion-margin-top">
+        {{ isEditing ? 'Actualizar' : 'Guardar' }}
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" (click)="toggleForm()">
+        Cancelar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de productos -->
+  <ion-grid *ngIf="!showForm">
+    <ion-row>
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let producto of productos">
+        <ion-card>
+          <img [src]="producto.imagen" alt="{{ producto.nombre }}" *ngIf="producto.imagen">
+          
+          <ion-card-header>
+            <ion-card-title>{{ producto.nombre }}</ion-card-title>
+            <ion-card-subtitle>{{ producto.descripcion }}</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <p><strong>Cantidad:</strong> {{ producto.cantidad }}</p>
+            <p><strong>Precio Costo:</strong> ${{ producto.precioCosto }}</p>
+            <p><strong>Precio Venta:</strong> ${{ producto.precioVenta }}</p>
+
+            <ion-button size="small" (click)="editProducto(producto)">
+              <ion-icon name="create-outline" slot="start"></ion-icon>
+              Editar
+            </ion-button>
+
+            <ion-button size="small" color="danger" (click)="deleteProducto(producto.id)">
+              <ion-icon name="trash-outline" slot="start"></ion-icon>
+              Eliminar
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-card *ngIf="productos.length === 0">
+      <ion-card-content class="text-center">
+        <p>No hay productos registrados</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-grid>
+</ion-content>

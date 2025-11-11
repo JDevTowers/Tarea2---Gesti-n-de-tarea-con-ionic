@@ -1,0 +1,8 @@
+{
+  "name": "gestion-tienda",
+  "integrations": {
+    "cordova": {},
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

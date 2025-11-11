@@ -1,0 +1,84 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="register-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Crear Cuenta</ion-card-title>
+        <ion-card-subtitle>Registra tu tienda</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-list>
+          <ion-item>
+            <ion-label position="floating">Usuario</ion-label>
+            <ion-input 
+              type="text" 
+              [(ngModel)]="usuario.nombreUsuario"
+              placeholder="Nombre de usuario">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Contraseña</ion-label>
+            <ion-input 
+              type="password" 
+              [(ngModel)]="usuario.password"
+              placeholder="Mínimo 6 caracteres">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Confirmar Contraseña</ion-label>
+            <ion-input 
+              type="password" 
+              [(ngModel)]="confirmPassword"
+              placeholder="Repite tu contraseña">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">Nombre de la Tienda</ion-label>
+            <ion-input 
+              type="text" 
+              [(ngModel)]="usuario.nombreTienda"
+              placeholder="Ej: Mi Tienda">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="floating">URL Imagen de la Tienda</ion-label>
+            <ion-input 
+              type="url" 
+              [(ngModel)]="usuario.imagenTienda"
+              placeholder="https://ejemplo.com/logo.png">
+            </ion-input>
+          </ion-item>
+        </ion-list>
+
+        <ion-text color="danger" *ngIf="errorMessage">
+          <p class="message">{{ errorMessage }}</p>
+        </ion-text>
+
+        <ion-text color="success" *ngIf="successMessage">
+          <p class="message">{{ successMessage }}</p>
+        </ion-text>
+
+        <ion-button expand="block" (click)="register()" class="ion-margin-top">
+          Registrarse
+        </ion-button>
+
+        <ion-button expand="block" fill="clear" (click)="goToLogin()">
+          ¿Ya tienes cuenta? Inicia sesión
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
